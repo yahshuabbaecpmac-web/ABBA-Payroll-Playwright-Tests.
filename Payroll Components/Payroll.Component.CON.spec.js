@@ -201,7 +201,7 @@ test('CONT-008 | Bulk Delete Contributions', async ({ page }) => {
     await expect(modal).toBeVisible({ timeout: 15000 });
     await modal.getByRole('button', { name: 'Close' }).click();
   }
-
+  await page.reload({ waitUntil: 'networkidle' }); 
   await expect(page.getByText(contribution1)).not.toBeVisible();
   await expect(page.getByText(contribution2)).not.toBeVisible();
   await expect(page.getByText(contribution3)).not.toBeVisible();

@@ -186,7 +186,7 @@ test('DED-OTH-007 | Bulk Delete Other Deductions', async ({ page }) => {
   // Assert deletion success safely
   await expect(page.locator('.Vue-Toastification__toast-body', { hasText: /success/i }).first())
     .toBeVisible({ timeout: 8000 });
-
+  await page.reload({ waitUntil: 'networkidle' }); 
   // Verify the rows are gone
   await expect(page.getByText(deduction1Name)).not.toBeVisible();
   await expect(page.getByText(deduction2Name)).not.toBeVisible();

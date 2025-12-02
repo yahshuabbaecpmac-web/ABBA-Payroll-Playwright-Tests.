@@ -201,7 +201,7 @@ test.describe('Recurring Earnings Module', () => {
 
         await page.getByPlaceholder('Enter reason...').fill('bulk delete');
         await page.getByRole('button', { name: 'Yes' }).click();
-
+        await page.reload({ waitUntil: 'networkidle' });  
         await expect(page.getByText(A)).not.toBeVisible();
         await expect(page.getByText(B)).not.toBeVisible();
     });

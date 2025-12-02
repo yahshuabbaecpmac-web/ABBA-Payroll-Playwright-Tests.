@@ -187,7 +187,7 @@ test.describe('Other Earnings Module', () => {
         await expect(page.getByText('3 Success')).toBeVisible();
 
         await page.getByRole('button', { name: 'Close' }).click();
-
+        await page.reload({ waitUntil: 'networkidle' }); 
         await expect(page.getByText(earning1)).not.toBeVisible();
         await expect(page.getByText(earning2)).not.toBeVisible();
         await expect(page.getByText(earning3)).not.toBeVisible();

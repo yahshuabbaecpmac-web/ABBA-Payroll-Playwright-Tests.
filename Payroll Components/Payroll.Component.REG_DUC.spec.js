@@ -195,7 +195,7 @@ test.describe('Regular Deduction Module', () => {
       await expect(modal).toBeVisible({ timeout: 15000 });
       await modal.getByRole('button', { name: 'Close' }).click();
     }
-
+    await page.reload({ waitUntil: 'networkidle' }); 
     await expect(page.getByText(earning1Name)).not.toBeVisible();
     await expect(page.getByText(earning2Name)).not.toBeVisible();
     await expect(page.getByText(earning3Name)).not.toBeVisible();

@@ -137,6 +137,14 @@ test('DED-REC-008 | Bulk Delete REC Deduction', async ({ page }) => {
     page.locator('.Vue-Toastification__toast-body', { hasText: /success/i }).first()
   ).toBeVisible({ timeout: 8000 });
 
+  const closeBtn = page.locator("//button[normalize-space()='Close']");
+  await closeBtn.click();
+
+  // Ensure modal fully disappears
+  await expect(closeBtn).toBeHidden({ timeout: 5000 });
+-
+  await page.reload({ waitUntil: 'networkidle' });
+
   // Optionally, verify the deleted rows no longer exist
   await expect(row1).not.toBeVisible();
   await expect(row2).not.toBeVisible();
